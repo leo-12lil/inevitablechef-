@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You&#39;ve got this, Layla</title>
+<meta name="claude:search" content="A cheerful encouragement page made for a friend before an exam. Tap a glowing jar to pull out random notes of encouragement, then use a slow breathing circle to calm nerves. Warm sunset colours with handwritten-style notes, like a digital jar of compliments or an open-when letter, It opens with an animated envelope that starts calm, hopeful background music when tapped.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ff8a5b,#2a1640);--deep:light-dark(#e2553a,#1a0d2b);--ink:light-dark(#2b1206,#fff3e6);--paper:#fff8e7;--pink:#ff4f7b;--gold:#ffd166}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Caveat,cursive;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.intro{position:fixed;inset:0;z-index:10;width:100%;border:0;margin:0;padding:24px;display:grid;place-items:center;align-content:center;gap:10px;background:radial-gradient(90% 60% at 50% 30%,#ff9f68,transparent 70%),linear-gradient(#2a1640,#e2553a);color:#fff3e6;text-align:center;transition:opacity 1.2s ease}
+.intro.gone{opacity:0;pointer-events:none}
+.intro h2{font-size:clamp(40px,10vw,64px)}
+.intro p{margin:0;font-weight:700;opacity:.9}
+.env{width:min(260px,68vw);animation:float 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(-2deg)}}
+.intro{cursor:pointer}
+.flap,.flap2{transform-box:fill-box}
+.flap{transform-origin:50% 0;transition:transform .3s ease-in}
+.intro.open .flap{transform:scaleY(0)}
+.flap2{transform-origin:50% 100%;transform:scaleY(0);transition:transform .3s .3s ease-out}
+.intro.open .flap2{transform:scaleY(1)}
+.letter{transition:transform .9s .6s cubic-bezier(.3,1.4,.5,1)}
+.intro.open .letter{transform:translateY(-62px)}
+.spark{animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+</style>
+<div class="intro" id="intro" role="button" tabindex="0" aria-label="Open the surprise for Layla">
+<h2>Layla, this is for you</h2>
+<svg class="env" viewBox="0 0 200 180" aria-hidden="true">
+<circle class="spark" cx="22" cy="28" r="4" fill="#ffd166"/><circle class="spark" cx="178" cy="20" r="3" fill="#fff8e7" style="animation-delay:.6s"/><circle class="spark" cx="160" cy="46" r="2.5" fill="#ffd166" style="animation-delay:1s"/>
+<rect x="10" y="66" width="180" height="110" rx="6" fill="#e2553a"/>
+<path class="flap2" d="M10 66L100 8L190 66Z" fill="#d9482f"/>
+<g class="letter"><rect x="26" y="74" width="148" height="92" rx="4" fill="#fff8e7"/><text x="100" y="118" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="26" fill="#d6334f">you've got this</text></g>
+<path d="M10 66L100 126L190 66V170a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6Z" fill="#ffb347"/>
+<path class="flap" d="M10 66L100 130L190 66Z" fill="#ff8a5b"/>
+</svg>
+<p>Tap to open</p>
+</div>
+
+<style>
+.hero{min-height:100svh;display:grid;place-items:center;padding:28px 16px 40px;background:radial-gradient(120% 80% at 50% 0%,var(--gold),transparent 60%),linear-gradient(var(--bg),var(--deep));text-align:center}
+.hero h1{font-size:clamp(46px,11vw,80px);color:var(--ink)}
+.hero p.sub{margin:6px auto 0;max-width:30ch;font-weight:700}
+.jar{border:0;background:none;padding:0;margin:18px auto 6px;display:block;width:min(240px,62vw);transition:transform .2s}
+.jar:active{transform:scale(.95) rotate(-3deg)}
+.jar.shake{animation:sh .45s}
+@keyframes sh{25%{transform:rotate(-6deg)}50%{transform:rotate(5deg)}75%{transform:rotate(-3deg)}}
+.hint{font-size:14px;font-weight:800;opacity:.85}
+.note{margin:14px auto 0;max-width:420px;background:var(--paper);color:#2b1206;padding:22px 24px;border-radius:6px;box-shadow:0 14px 30px #0004;transform:rotate(-1.5deg);font:700 clamp(26px,6vw,32px)/1.2 Caveat,cursive;min-height:96px;display:grid;place-items:center}
+.note.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:translateY(40px) scale(.6) rotate(6deg);opacity:0}}
+.count{margin-top:12px;font-size:14px;font-weight:700;opacity:.8}
+</style>
+<section class="hero">
+<div>
+<h1>You've got this, Layla</h1>
+<p class="sub">A jar full of reminders for whenever the nerves get loud. Tap it.</p>
+<button class="jar" id="jar" aria-label="Pull a note out of the jar">
+<svg viewBox="0 0 200 240" role="img" aria-hidden="true">
+<rect x="58" y="10" width="84" height="26" rx="6" fill="#8a4b2a"/>
+<rect x="52" y="30" width="96" height="12" rx="5" fill="#6b3820"/>
+<path d="M50 44h100c22 0 34 20 34 44v110c0 22-16 36-38 36H54c-22 0-38-14-38-36V88c0-24 12-44 34-44z" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-width="5"/>
+<g>
+<rect x="40" y="150" width="46" height="34" rx="4" fill="#ffd166" transform="rotate(-12 63 167)"/>
+<rect x="88" y="160" width="46" height="34" rx="4" fill="#fff8e7" transform="rotate(9 111 177)"/>
+<rect x="120" y="140" width="40" height="30" rx="4" fill="#ff4f7b" transform="rotate(-6 140 155)"/>
+<rect x="56" y="112" width="44" height="32" rx="4" fill="#ff9f68" transform="rotate(14 78 128)"/>
+<rect x="100" y="104" width="42" height="30" rx="4" fill="#ffe8a3" transform="rotate(-16 121 119)"/>
+<rect x="44" y="190" width="110" height="30" rx="4" fill="#ff7aa2" transform="rotate(3 99 205)"/>
+
+</g>
+<path d="M40 70c-6 30-6 90 0 130" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6" fill="none"/>
+</svg>
+</button>
+<div class="hint">Tap the jar</div>
+<div class="note" id="note" aria-live="polite">Your note will land here ✦</div>
+<div class="count" id="count"></div>
+</div>
+</section>
+
+<style>
+.breathe{background:var(--deep);color:#fff3e6;padding:56px 16px;text-align:center}
+.breathe h2{font-size:clamp(38px,8vw,54px)}
+.breathe p{max-width:46ch;margin:8px auto 24px}
+.circle{width:200px;height:200px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,var(--gold),var(--pink));display:grid;place-items:center;font:700 26px Caveat,cursive;color:#2b1206;transform:scale(.6);transition:transform 4s ease-in-out}
+.circle.in{transform:scale(1)}
+.btn{margin-top:26px;min-height:48px;padding:10px 26px;border-radius:999px;border:0;background:var(--paper);color:#2b1206;font-weight:800}
+</style>
+<section class="breathe">
+<h2>Feeling wobbly? Breathe with me</h2>
+<p>Breathe in while the circle grows, and out while it shrinks. Five slow rounds calm your body down so your brain can find what it already knows.</p>
+<div class="circle" id="circle">ready?</div>
+<button class="btn" id="go">Start breathing</button>
+</section>
+
+<style>
+.med{background:var(--paper);color:#2b1206;padding:56px 16px 64px}
+.med .wrap{max-width:900px;margin:0 auto}
+.med h2{font-size:clamp(38px,8vw,54px);text-align:center;color:#d6334f}
+.med .lead{max-width:52ch;margin:10px auto 22px;text-align:center}
+.ecg{display:block;width:100%;height:70px;margin:0 0 26px}
+.ecg path{fill:none;stroke:#ff4f7b;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:beat 3.5s ease-out forwards}
+@keyframes beat{to{stroke-dashoffset:0}}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.mcard{border:3px solid #ffd166;border-radius:10px;padding:18px 20px;background:#fff}
+.mcard b{display:block;font:700 27px/1.1 Caveat,cursive;color:#e2553a;margin-bottom:6px}
+</style>
+<section class="med">
+<div class="wrap">
+<svg class="ecg" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40h150l15-20 15 35 18-50 18 55 14-20h120l12-14 12 26 14-34 14 38 10-16h188"/></svg>
+<h2>For when medicine feels endless</h2>
+<p class="lead">Layla, we know it feels like the stress never stops. One exam ends, and the next one is already waiting. Here's what we want you to remember.</p>
+<div class="mgrid" id="mgrid"></div>
+</div>
+</section>
+
+<style>
+.remind{background:var(--bg);padding:56px 16px 70px}
+.remind .wrap{max-width:900px;margin:0 auto}
+.remind h2{font-size:clamp(38px,8vw,54px);text-align:center;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:var(--paper);color:#2b1206;border-radius:8px;padding:18px 20px;box-shadow:0 8px 20px #0003}
+.card b{display:block;font:700 26px/1.1 Caveat,cursive;color:#d6334f;margin-bottom:4px}
+.sign{text-align:center;margin-top:36px;font:700 clamp(30px,7vw,42px) Caveat,cursive}
+</style>
+<section class="remind">
+<div class="wrap">
+<h2>For Monday</h2>
+<div class="grid" id="grid"></div>
+<p class="sign">And if you ever feel like not believing, believe in the me that believes in you.</p>
+</div>
+</section>
+
+<style>
+.music{position:fixed;right:16px;bottom:16px;z-index:5;min-height:48px;padding:10px 20px;border-radius:999px;border:0;background:#2b1206;color:#fff8e7;font-weight:800;box-shadow:0 8px 20px #0005}
+.music.on{background:var(--paper);color:#2b1206}
+</style>
+<button class="music" id="music" aria-pressed="false">♪ Play calm music</button>
+
+<script>
+{
+const notes=[
+"You've studied more than you think. It's in there.",
+"Nerves just mean you care. That's a good sign.",
+"You are so much more capable than this one exam.",
+"Remember every time you thought you couldn't, and then you did.",
+"Deep breath. Read the question twice. You've got this.",
+"One question at a time. That's all you need to do.",
+"Your hard work doesn't disappear when you're nervous.",
+"Skip the hard one, come back later. Smart, not stuck.",
+"You're allowed to be scared AND brilliant at the same time.",
+"Whatever happens Monday, your friends think you're amazing.",
+"You don't need to be perfect. You just need to show up.",
+"Future Layla is already celebrating. Go meet her.",
+"Drink water. Eat something. Sleep. Champions do basics.",
+"Blanking for a second is normal. Breathe, it comes back.",
+"You've survived 100% of your hard days so far.",
+"Trust the version of you who sat down and studied.",
+"Confidence isn't feeling ready. It's going anyway.",
+"Stop comparing. Your pace is your pace.",
+"Small reminder: you are seriously smart.",
+"The exam is a few hours. Your talent is for life.",
+"Walk in like you belong there. Because you do.",
+"Proud of you already. The result can't change that.",
+"Write something down for every question. Partial marks are real marks.",
+"After Monday: treat yourself. You've earned it.",
+"Dr. Layla, you already made it this far. Look at you.",
+"Medicine is hard because it matters. And so do you.",
+"Nobody knows everything. Even attendings look things up.",
+"Your patients are so lucky to have you.",
+"One system, one topic, one page at a time.",
+"Heart rate up? Doctor's diagnosis: you care. Prognosis: excellent."
+];
+const finale="And if you ever feel like not believing, believe in the me that believes in you.";
+const jar=document.getElementById('jar'),note=document.getElementById('note'),count=document.getElementById('count');
+let pool=[],seen=0;
+jar.addEventListener('click',()=>{
+let n,msg;
+if(seen===notes.length){n=finale;seen=0;pool=[];msg='You found every note, including the most important one.'}
+else{if(!pool.length)pool=notes.map((x,i)=>i).sort(()=>Math.random()-.5);n=notes[pool.pop()];seen++;msg=seen<notes.length?seen+' of '+(notes.length+1)+' notes found':'One note left. Tap again.'}
+note.textContent=n;
+note.classList.remove('pop');jar.classList.remove('shake');
+void note.offsetWidth;
+note.classList.add('pop');jar.classList.add('shake');
+note.style.transform='rotate('+(Math.random()*4-2).toFixed(1)+'deg)';
+count.textContent=msg;
+});
+
+const circle=document.getElementById('circle'),go=document.getElementById('go');
+let t=null;
+go.addEventListener('click',()=>{
+if(t){clearTimeout(t);t=null;circle.classList.remove('in');circle.textContent='ready?';go.textContent='Start breathing';return}
+go.textContent='Stop';
+let step=0;
+const run=()=>{
+if(step>=10){circle.classList.remove('in');circle.textContent='well done';go.textContent='Again';t=null;return}
+const inhale=step%2===0;
+circle.classList.toggle('in',inhale);
+circle.textContent=inhale?'breathe in':'breathe out';
+step++;t=setTimeout(run,4000);
+};
+run();
+});
+
+const med=[
+["It's a long road, not a forever one","Every exam you finish is finished for good. You're not starting over each time. You're getting closer to the end of residency."],
+["Just carry today","You don't have to hold all of residency in your head tonight. Just Monday. Just the next topic."],
+["Overwhelmed isn't failing","Feeling like this means the load is heavy, not that you're weak. So many brilliant residents feel exactly the same."],
+["Rest is part of the job","Good doctors sleep, eat, laugh and see their friends. A break isn't falling behind. It's how you keep going."],
+["Remember why you started","Every shift, someone scared feels calmer just because you walked into the room. That's who you already are."],
+["You're not doing this alone","Call us, vent, cry, rant about call shifts. We're in your corner for every exam and every long night."]
+];
+document.getElementById('mgrid').innerHTML=med.map(([h,p])=>'<div class="mcard"><b>'+h+'</b>'+p+'</div>').join('');
+const tips=[
+["The night before","Pack your bag, set two alarms, and close the books early. Rest is revision too."],
+["The morning of","Eat a real breakfast, drink water, and leave with time to spare."],
+["In the room","Read through everything first, start with what you know, and keep moving."],
+["If you panic","Pen down, three slow breaths, then reread the question. It comes back."],
+["After","Don't replay the paper. It's done, and you were brave. Go celebrate."]
+];
+document.getElementById('grid').innerHTML=tips.map(([h,p])=>'<div class="card"><b>'+h+'</b>'+p+'</div>').join('');
+
+const mb=document.getElementById('music');
+let ac,master,timer,bar=0,next=0,on=false;
+const mf=m=>440*2**((m-69)/12);
+const prog=[[50,[62,66,69]],[45,[61,64,69]],[47,[62,66,71]],[43,[62,67,71]]];
+const BAR=4,pat=[0,1,2,1,0,2,1,2],mel=[78,76,74,76,78,81,79,78];
+let bus;
+const tone=(f,t,d,type,vol,atk)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+atk);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(bus);o.start(t);o.stop(t+d+.1)};
+const sched=()=>{while(next<ac.currentTime+1.5){const [b,c]=prog[bar%4];c.forEach(m=>tone(mf(m),next,BAR+1.5,'triangle',.045,1.4));tone(mf(b),next,BAR,'sine',.11,.4);pat.forEach((p,i)=>tone(mf(c[p]+12),next+i*.5,1.6,'sine',.045,.02));if(bar%8>=4){tone(mf(mel[bar%8*2-8]),next,1.9,'sine',.05,.08);tone(mf(mel[bar%8*2-7]),next+2,1.9,'sine',.05,.08)}bar++;next+=BAR}};
+const setup=()=>{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;bus=ac.createGain();const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;const dl=ac.createDelay();dl.delayTime.value=.375;const fb=ac.createGain();fb.gain.value=.35;bus.connect(lp);lp.connect(master);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(master);master.connect(ac.destination)};
+mb.addEventListener('click',async()=>{
+try{
+if(!ac)setup();
+const now=ac.currentTime;
+if(on){on=false;clearInterval(timer);master.gain.cancelScheduledValues(now);master.gain.setValueAtTime(master.gain.value,now);master.gain.linearRampToValueAtTime(0,now+1.2);setTimeout(()=>{if(!on)ac.suspend()},1400);mb.textContent='♪ Play calm music';mb.classList.remove('on');mb.setAttribute('aria-pressed','false');return}
+await ac.resume();on=true;
+const t=ac.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(.8,t+2);
+next=Math.max(next,t+.1);sched();timer=setInterval(sched,300);
+mb.textContent='♪ Pause music';mb.classList.add('on');mb.setAttribute('aria-pressed','true');
+}catch(e){mb.textContent='Music unavailable here'}
+});
+
+const intro=document.getElementById('intro');
+document.body.style.overflow='hidden';
+intro.addEventListener('click',()=>{
+intro.classList.add('open');
+if(!on)mb.click();
+setTimeout(()=>{intro.classList.add('gone');document.body.style.overflow=''},2100);
+setTimeout(()=>intro.remove(),3000);
+},{once:true});
+intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();intro.click()}});
+}
+</script>
+</body>
+</html>
